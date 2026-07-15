@@ -17,9 +17,9 @@ os.environ["DATABASE_URL"] = (
     f"sqlite:///{TEST_DB_PATH}"
 )
 
-os.environ["JWT_SECRET_KEY"] = (
-    "test-only-secret-key"
-)
+os.environ["JWT_SECRET_KEY"] = "T" * 64
+os.environ["JWT_ALGORITHM"] = "HS256"
+os.environ["JWT_EXPIRE_HOURS"] = "1"
 
 
 import bcrypt

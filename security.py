@@ -1,4 +1,3 @@
-import os
 from datetime import (
     datetime,
     timedelta,
@@ -7,22 +6,10 @@ from datetime import (
 
 import jwt
 
-
-SECRET_KEY = os.getenv(
-    "JWT_SECRET_KEY",
-    "honeyguard-secret-key",
-)
-
-JWT_ALGORITHM = os.getenv(
-    "JWT_ALGORITHM",
-    "HS256",
-)
-
-JWT_EXPIRE_HOURS = int(
-    os.getenv(
-        "JWT_EXPIRE_HOURS",
-        "1",
-    )
+from config import (
+    JWT_ALGORITHM,
+    JWT_EXPIRE_HOURS,
+    JWT_SECRET_KEY,
 )
 
 
@@ -43,7 +30,7 @@ def generate_jwt_token(
 
     token = jwt.encode(
         payload,
-        SECRET_KEY,
+        JWT_SECRET_KEY,
         algorithm=JWT_ALGORITHM,
     )
 
